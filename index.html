@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Como adicionar um gestor ao seu Perfil da Empresa no Google</title>
 <style>
-  :root { --tango:#2567ec; --laranja:#f15a2b; --gblue:#1a73e8; --gtxt:#202124; --gsec:#5f6368; --gline:#dadce0; --texto:#1c2b3a; --cinza:#6b7785; --linha:#e6e9ee; }
+  :root { --tango:#2567ec; --laranja:#f15a2b; --texto:#1c2b3a; --cinza:#6b7785; --linha:#e6e9ee; }
   * { box-sizing:border-box; margin:0; padding:0; }
   body {
     font-family:"Inter","Segoe UI",Roboto,Arial,sans-serif;
@@ -34,66 +34,17 @@
   .step-text b { font-weight:700; }
   .sub { display:block; margin-top:6px; font-size:.9rem; color:var(--cinza); }
 
-  /* ===== mockup do celular (clicável) ===== */
-  .hot { position:relative; display:block; text-decoration:none; color:inherit; cursor:pointer; }
-  .phone { width:300px; max-width:100%; margin:0 auto; background:#0c0c0f; border-radius:34px; padding:10px; box-shadow:0 12px 34px rgba(0,0,0,.45); }
-  .phone .notch { width:120px; height:7px; background:#2a2a30; border-radius:6px; margin:3px auto 9px; }
-  .screen { background:#fff; border-radius:25px; overflow:hidden; min-height:300px; position:relative; font-family:Roboto,Arial,sans-serif; color:var(--gtxt); padding:16px 16px 26px; }
-  .statusbar { display:flex; justify-content:space-between; align-items:center; font-size:.7rem; color:var(--gsec); padding:0 4px 12px; }
-  .statusbar .ic { letter-spacing:2px; }
-
-  /* destaque laranja + balão escuro */
-  .spot { position:absolute; border:2px solid var(--laranja); border-radius:10px; box-shadow:0 0 0 4px rgba(241,90,43,.15); pointer-events:none; animation:pulse 1.6s infinite; }
+  /* ===== imagem real + destaque ===== */
+  .hot { display:block; text-decoration:none; color:inherit; cursor:pointer; text-align:center; }
+  .imgwrap { position:relative; display:inline-block; max-width:100%; border-radius:16px; overflow:hidden; box-shadow:0 4px 18px rgba(0,0,0,.45); border:1px solid #2a2a30; }
+  .imgwrap img { display:block; width:auto; max-width:100%; max-height:64vh; }
+  .spot { position:absolute; border:3px solid var(--laranja); border-radius:9px; box-shadow:0 0 0 4px rgba(241,90,43,.18); pointer-events:none; animation:pulse 1.5s infinite; }
   .spot.circle { border-radius:50%; }
-  @keyframes pulse { 0%,100%{box-shadow:0 0 0 4px rgba(241,90,43,.15);} 50%{box-shadow:0 0 0 9px rgba(241,90,43,.05);} }
-  .tip { position:absolute; top:calc(100% + 11px); left:50%; transform:translateX(-50%); background:#1d2430; color:#fff; padding:11px 15px; border-radius:11px; font-size:.8rem; font-weight:600; line-height:1.4; text-align:center; width:max-content; max-width:220px; z-index:8; box-shadow:0 8px 22px rgba(0,0,0,.3); }
-  .tip::before { content:""; position:absolute; top:-8px; left:50%; transform:translateX(-50%); border-left:8px solid transparent; border-right:8px solid transparent; border-bottom:8px solid #1d2430; }
-  .tip.left { left:0; transform:none; } .tip.left::before { left:18px; transform:none; }
-  .tip.right { left:auto; right:0; transform:none; } .tip.right::before { left:auto; right:14px; transform:none; }
+  @keyframes pulse { 0%,100%{box-shadow:0 0 0 4px rgba(241,90,43,.18);} 50%{box-shadow:0 0 0 10px rgba(241,90,43,.04);} }
 
-  /* ===== componentes reais do Google ===== */
-  .g-searchbar { display:flex; align-items:center; gap:10px; border:1px solid var(--gline); border-radius:24px; padding:10px 14px; box-shadow:0 1px 4px rgba(32,33,36,.10); font-size:.88rem; color:var(--gtxt); }
-  .g-searchbar .mag { color:var(--gblue); }
-
-  .g-card { border:1px solid var(--gline); border-radius:12px; padding:14px; margin-top:14px; }
-  .g-bizname { font-size:1.08rem; font-weight:500; }
-  .g-bizsub { font-size:.78rem; color:var(--gsec); margin-bottom:12px; }
-  .g-toolbar { display:flex; gap:8px; align-items:center; justify-content:flex-end; }
-  .g-chip { display:inline-flex; align-items:center; gap:5px; border:1px solid var(--gline); border-radius:18px; padding:6px 11px; font-size:.78rem; color:var(--gblue); background:#fff; }
-  .g-more { width:36px; height:36px; border-radius:50%; border:1px solid var(--gline); display:inline-flex; align-items:center; justify-content:center; font-size:1.2rem; color:var(--gsec); background:#fff; }
-
-  .g-settings-title { font-size:1rem; font-weight:500; margin-bottom:12px; }
-  .g-list { border:1px solid var(--gline); border-radius:12px; overflow:hidden; }
-  .g-item { display:flex; align-items:center; gap:13px; padding:13px 14px; border-bottom:1px solid #eef0f2; font-size:.88rem; }
-  .g-item:last-child { border-bottom:none; }
-  .g-item .ico { width:20px; text-align:center; color:var(--gsec); font-size:1rem; }
-  .g-item .chev { margin-left:auto; color:var(--gsec); }
-  .g-item.sel { background:#e8f0fe; color:var(--gblue); font-weight:500; }
-  .g-item.sel .ico, .g-item.sel .chev { color:var(--gblue); }
-
-  .g-page-head { display:flex; align-items:center; gap:10px; margin-bottom:14px; }
-  .g-back { color:var(--gsec); font-size:1.15rem; }
-  .g-page-title { font-size:1rem; font-weight:500; }
-  .g-btn { display:inline-flex; align-items:center; gap:6px; background:var(--gblue); color:#fff; border-radius:20px; padding:8px 16px; font-size:.82rem; font-weight:500; }
-  .g-person { display:flex; align-items:center; gap:11px; border:1px solid var(--gline); border-radius:12px; padding:12px 14px; }
-  .g-avatar { width:34px; height:34px; border-radius:50%; background:#7b61ff; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:600; font-size:.9rem; }
-  .g-person .nm { font-size:.86rem; } .g-person .em { font-size:.74rem; color:var(--gsec); }
-  .g-person .rl { margin-left:auto; font-size:.74rem; color:var(--gsec); }
-
-  .g-dialog-title { font-size:1.05rem; font-weight:500; margin-bottom:16px; }
-  .g-flabel { font-size:.76rem; color:var(--gsec); margin:0 0 6px 2px; }
-  .g-input { border:1px solid var(--gline); border-radius:8px; padding:11px 13px; font-size:.86rem; color:var(--gtxt); margin-bottom:16px; }
-  .g-input.focus { border:2px solid var(--gblue); padding:10px 12px; }
-  .g-caret { color:var(--gblue); font-weight:400; animation:blink 1s steps(2) infinite; }
-  @keyframes blink { 50%{opacity:0;} }
-  .g-roleopts { border:1px solid var(--gline); border-radius:8px; overflow:hidden; margin-top:2px; }
-  .g-roleopt { padding:10px 13px; font-size:.84rem; border-bottom:1px solid #eef0f2; }
-  .g-roleopt:last-child{border-bottom:none;}
-  .g-roleopt.sel { background:#e8f0fe; color:var(--gblue); font-weight:500; }
-  .g-roleopt small { display:block; color:var(--gsec); font-weight:400; font-size:.72rem; }
-  .g-roleopt.sel small { color:#3b6fd4; }
-  .g-actions { display:flex; justify-content:flex-end; gap:8px; margin-top:18px; }
-  .g-btn-text { color:var(--gblue); font-size:.82rem; font-weight:500; padding:8px 12px; }
+  /* legenda escura (balão) abaixo da imagem */
+  .cap { position:relative; margin:22px auto 4px; max-width:440px; background:#1d2430; color:#fff; padding:12px 16px; border-radius:12px; font-size:.9rem; font-weight:600; line-height:1.4; text-align:center; box-shadow:0 8px 22px rgba(0,0,0,.3); }
+  .cap::before { content:""; position:absolute; top:-8px; left:50%; transform:translateX(-50%); border-left:8px solid transparent; border-right:8px solid transparent; border-bottom:8px solid #1d2430; }
 
   .callout { margin-top:16px; padding:12px 16px; border-radius:10px; font-size:.88rem; }
   .callout.warn { background:#fff7e6; border:1px solid #ffe2a8; color:#8a6100; }
@@ -112,11 +63,11 @@
     .doc-title{display:none;} .topbar{padding:11px 16px;} .progress-wrap{padding:10px 16px 12px; top:45px;}
     .stage{padding:14px 10px; align-items:flex-start;} .card{padding:18px 14px 22px; border-radius:14px;}
     .step-head{gap:10px; margin-bottom:14px;} .step-num{width:30px; height:30px; font-size:.9rem;} .step-text{font-size:1rem;}
-    .tip{font-size:.74rem; max-width:180px; padding:9px 12px;}
+    .imgwrap img{max-height:56vh;} .cap{font-size:.84rem; max-width:none;}
     .nav{padding:11px 12px; gap:8px;} .nav button{padding:11px 16px; font-size:.86rem;} .dots span{width:8px; height:8px;}
   }
   @media (max-width:360px){ .nav button{padding:10px 12px; font-size:.8rem;} }
-  @media (prefers-reduced-motion:reduce){ .step{animation:none;} .spot{animation:none;} .g-caret{animation:none;} }
+  @media (prefers-reduced-motion:reduce){ .step{animation:none;} .spot{animation:none;} }
 </style>
 </head>
 <body>
@@ -135,24 +86,14 @@
       <div class="step active">
         <div class="step-head"><div class="step-num">1</div>
           <div class="step-text">Pesquiso <b>"minha empresa"</b> no <b>Google</b>.
-            <span class="sub">Faço isso logado na conta Google que é dona do perfil. O painel da empresa aparece no topo.</span></div></div>
+            <span class="sub">Logado na conta Google que é dona do perfil. O painel da sua empresa aparece no topo da busca.</span></div></div>
         <a class="hot" href="https://www.google.com/search?q=minha+empresa" target="_blank">
-          <div class="phone"><div class="notch"></div>
-            <div class="screen">
-              <div class="statusbar"><span>9:41</span><span class="ic">▮▮▮ 📶 🔋</span></div>
-              <span style="position:relative; display:block;">
-                <div class="g-searchbar"><span class="mag">🔍</span> minha empresa<span class="g-caret">|</span></div>
-                <div class="spot" style="top:-5px; left:-5px; right:-5px; bottom:-5px;"></div>
-                <span class="tip">Pesquiso "minha empresa"</span>
-              </span>
-              <div class="g-card">
-                <div class="g-bizname">Minha Empresa LTDA</div>
-                <div class="g-bizsub">Seu Perfil da Empresa · Google</div>
-                <div class="g-toolbar"><span class="g-chip">✏️ Editar</span><span class="g-chip">★ Avaliações</span></div>
-              </div>
-            </div>
-          </div>
+          <span class="imgwrap">
+            <img src="passo1.webp" alt="Busca do Google com 'minha empresa' e o painel da empresa">
+            <span class="spot" style="left:23%; top:6%; width:55%; height:3.4%;"></span>
+          </span>
         </a>
+        <div class="cap">Pesquiso "minha empresa" no Google</div>
       </div>
 
       <!-- STEP 2 -->
@@ -160,24 +101,12 @@
         <div class="step-head"><div class="step-num">2</div>
           <div class="step-text">No <b>painel do perfil</b>, toco nos <b>3 pontos</b> (⋮) no canto superior direito.</div></div>
         <a class="hot" href="https://business.google.com" target="_blank">
-          <div class="phone"><div class="notch"></div>
-            <div class="screen">
-              <div class="statusbar"><span>9:41</span><span class="ic">▮▮▮ 📶 🔋</span></div>
-              <div class="g-card" style="margin-top:0;">
-                <div class="g-toolbar" style="justify-content:space-between;">
-                  <div class="g-bizname">Minha Empresa LTDA</div>
-                  <span style="position:relative; display:inline-block;">
-                    <span class="g-more">⋮</span>
-                    <div class="spot circle" style="top:-6px; left:-6px; right:-6px; bottom:-6px;"></div>
-                    <span class="tip right">Toco nos 3 pontos (⋮)</span>
-                  </span>
-                </div>
-                <div class="g-bizsub">Seu Perfil da Empresa · Google</div>
-                <div class="g-toolbar" style="justify-content:flex-start;"><span class="g-chip">✏️ Editar</span><span class="g-chip">★ Avaliações</span><span class="g-chip">📷 Foto</span></div>
-              </div>
-            </div>
-          </div>
+          <span class="imgwrap">
+            <img src="passo1.webp" alt="Painel do Perfil da Empresa com o menu de 3 pontos no topo">
+            <span class="spot circle" style="left:90%; top:24.5%; width:7.5%; height:4.6%;"></span>
+          </span>
         </a>
+        <div class="cap">Toco nos 3 pontos (⋮) no canto superior direito</div>
       </div>
 
       <!-- STEP 3 -->
@@ -185,21 +114,12 @@
         <div class="step-head"><div class="step-num">3</div>
           <div class="step-text">No menu que abre, toco em <b>Configurações do Perfil da Empresa</b>.</div></div>
         <a class="hot" href="https://business.google.com" target="_blank">
-          <div class="phone"><div class="notch"></div>
-            <div class="screen">
-              <div class="statusbar"><span>9:41</span><span class="ic">▮▮▮ 📶 🔋</span></div>
-              <div class="g-list">
-                <div class="g-item"><span class="ico">🔗</span> Compartilhar perfil <span class="chev">›</span></div>
-                <span style="position:relative; display:block;">
-                  <div class="g-item sel"><span class="ico">⚙️</span> Configurações do Perfil da Empresa <span class="chev">›</span></div>
-                  <div class="spot" style="top:3px; left:3px; right:3px; bottom:3px;"></div>
-                  <span class="tip left">Toco em "Configurações do Perfil da Empresa"</span>
-                </span>
-                <div class="g-item"><span class="ico">❓</span> Ajuda e feedback <span class="chev">›</span></div>
-              </div>
-            </div>
-          </div>
+          <span class="imgwrap">
+            <img src="passo2.webp" alt="Menu aberto com a opção Configurações do Perfil da Empresa">
+            <span class="spot" style="left:49%; top:28%; width:50%; height:6%;"></span>
+          </span>
         </a>
+        <div class="cap">Toco em "Configurações do Perfil da Empresa"</div>
       </div>
 
       <!-- STEP 4 -->
@@ -207,23 +127,12 @@
         <div class="step-head"><div class="step-num">4</div>
           <div class="step-text">Nas Configurações, toco em <b>Pessoas e acesso</b>.</div></div>
         <a class="hot" href="https://business.google.com" target="_blank">
-          <div class="phone"><div class="notch"></div>
-            <div class="screen">
-              <div class="statusbar"><span>9:41</span><span class="ic">▮▮▮ 📶 🔋</span></div>
-              <div class="g-settings-title">Configurações do Perfil da Empresa</div>
-              <div class="g-list">
-                <div class="g-item"><span class="ico">🏢</span> Perfil da empresa e Maps <span class="chev">›</span></div>
-                <span style="position:relative; display:block;">
-                  <div class="g-item sel"><span class="ico">👥</span> Pessoas e acesso <span class="chev">›</span></div>
-                  <div class="spot" style="top:3px; left:3px; right:3px; bottom:3px;"></div>
-                  <span class="tip left">Toco em "Pessoas e acesso"</span>
-                </span>
-                <div class="g-item"><span class="ico">🔔</span> Notificações <span class="chev">›</span></div>
-                <div class="g-item"><span class="ico">🗑️</span> Remover perfil da empresa <span class="chev">›</span></div>
-              </div>
-            </div>
-          </div>
+          <span class="imgwrap">
+            <img src="passo3.webp" alt="Tela Configurações do Perfil da Empresa com a opção Pessoas e acesso">
+            <span class="spot" style="left:2.5%; top:15%; width:95%; height:7%;"></span>
+          </span>
         </a>
+        <div class="cap">Toco em "Pessoas e acesso"</div>
       </div>
 
       <!-- STEP 5 -->
@@ -231,25 +140,12 @@
         <div class="step-head"><div class="step-num">5</div>
           <div class="step-text">Na tela <b>Pessoas e acesso</b>, toco em <b>Adicionar</b>.</div></div>
         <a class="hot" href="https://business.google.com" target="_blank">
-          <div class="phone"><div class="notch"></div>
-            <div class="screen">
-              <div class="statusbar"><span>9:41</span><span class="ic">▮▮▮ 📶 🔋</span></div>
-              <div class="g-page-head">
-                <span class="g-back">←</span><span class="g-page-title">Pessoas e acesso</span>
-                <span style="position:relative; margin-left:auto;">
-                  <span class="g-btn"><span>＋</span> Adicionar</span>
-                  <div class="spot" style="top:-6px; left:-6px; right:-6px; bottom:-6px;"></div>
-                  <span class="tip right">Toco em "Adicionar"</span>
-                </span>
-              </div>
-              <div class="g-person">
-                <span class="g-avatar">V</span>
-                <span><span class="nm" style="display:block;">Você</span><span class="em">voce@gmail.com</span></span>
-                <span class="rl">Proprietário</span>
-              </div>
-            </div>
-          </div>
+          <span class="imgwrap">
+            <img src="passo4.webp" alt="Tela Pessoas e acesso com o botão Adicionar">
+            <span class="spot" style="left:5%; top:30%; width:20%; height:4.2%;"></span>
+          </span>
         </a>
+        <div class="cap">Toco em "Adicionar"</div>
       </div>
 
       <!-- STEP 6 -->
@@ -258,50 +154,26 @@
           <div class="step-text">Digito o <b>e-mail Google (Gmail)</b> do gestor.
             <span class="sub">Precisa ser uma conta Google. Se ele ainda não tiver, peça para criar um Gmail antes.</span></div></div>
         <a class="hot" href="https://business.google.com" target="_blank">
-          <div class="phone"><div class="notch"></div>
-            <div class="screen">
-              <div class="statusbar"><span>9:41</span><span class="ic">▮▮▮ 📶 🔋</span></div>
-              <div class="g-dialog-title">Adicionar</div>
-              <div class="g-flabel">Adicionar pessoas (e-mail)</div>
-              <span style="position:relative; display:block;">
-                <div class="g-input focus">gestor@gmail.com<span class="g-caret">|</span></div>
-                <div class="spot" style="top:-4px; left:-4px; right:-4px; bottom:12px;"></div>
-                <span class="tip left">Digito o e-mail Google do gestor</span>
-              </span>
-              <div class="g-flabel">Acesso</div>
-              <div class="g-roleopts">
-                <div class="g-roleopt">Gerente <small>Edita informações, responde avaliações e posta novidades</small></div>
-                <div class="g-roleopt">Proprietário <small>Controle total, inclusive adicionar/remover pessoas</small></div>
-              </div>
-            </div>
-          </div>
+          <span class="imgwrap">
+            <img src="passo5.webp" alt="Tela Adicionar pessoa com o campo de e-mail">
+            <span class="spot" style="left:3%; top:16.5%; width:94%; height:5%;"></span>
+          </span>
         </a>
+        <div class="cap">Digito o e-mail Google do gestor</div>
       </div>
 
       <!-- STEP 7 -->
       <div class="step">
         <div class="step-head"><div class="step-num">7</div>
-          <div class="step-text">Em <b>Acesso</b>, seleciono a função <b>Gerente</b>.
-            <span class="sub">"Gerente" deixa editar tudo, mas sem remover o perfil nem o dono — ideal para um gestor.</span></div></div>
+          <div class="step-text">Em <b>Acessar</b>, seleciono a função <b>Gerente</b>.
+            <span class="sub">"Gerente" deixa editar tudo, mas sem transferir a propriedade nem remover o perfil — ideal para um gestor.</span></div></div>
         <a class="hot" href="https://business.google.com" target="_blank">
-          <div class="phone"><div class="notch"></div>
-            <div class="screen">
-              <div class="statusbar"><span>9:41</span><span class="ic">▮▮▮ 📶 🔋</span></div>
-              <div class="g-dialog-title">Adicionar</div>
-              <div class="g-flabel">Adicionar pessoas (e-mail)</div>
-              <div class="g-input">gestor@gmail.com</div>
-              <div class="g-flabel">Acesso</div>
-              <span style="position:relative; display:block;">
-                <div class="g-roleopts">
-                  <div class="g-roleopt sel">Gerente <small>Edita informações, responde avaliações e posta novidades</small></div>
-                  <div class="g-roleopt">Proprietário <small>Controle total, inclusive adicionar/remover pessoas</small></div>
-                </div>
-                <div class="spot" style="top:0; left:0; right:0; height:52px;"></div>
-                <span class="tip left">Seleciono "Gerente"</span>
-              </span>
-            </div>
-          </div>
+          <span class="imgwrap">
+            <img src="passo5.webp" alt="Seleção da função Gerente na tela Adicionar pessoa">
+            <span class="spot" style="left:3%; top:41%; width:80%; height:7%;"></span>
+          </span>
         </a>
+        <div class="cap">Seleciono a função "Gerente"</div>
       </div>
 
       <!-- STEP 8 -->
@@ -309,25 +181,12 @@
         <div class="step-head"><div class="step-num">8</div>
           <div class="step-text">Por fim, toco em <b>Convidar</b> para enviar o acesso ao gestor.</div></div>
         <a class="hot" href="https://business.google.com" target="_blank">
-          <div class="phone"><div class="notch"></div>
-            <div class="screen">
-              <div class="statusbar"><span>9:41</span><span class="ic">▮▮▮ 📶 🔋</span></div>
-              <div class="g-dialog-title">Adicionar</div>
-              <div class="g-flabel">Adicionar pessoas (e-mail)</div>
-              <div class="g-input">gestor@gmail.com</div>
-              <div class="g-flabel">Acesso</div>
-              <div class="g-input" style="display:flex; justify-content:space-between; margin-bottom:0;">Gerente <span style="color:var(--gsec);">▾</span></div>
-              <div class="g-actions">
-                <span class="g-btn-text">Cancelar</span>
-                <span style="position:relative;">
-                  <span class="g-btn">Convidar</span>
-                  <div class="spot" style="top:-6px; left:-6px; right:-6px; bottom:-6px;"></div>
-                  <span class="tip right">Toco em "Convidar"</span>
-                </span>
-              </div>
-            </div>
-          </div>
+          <span class="imgwrap">
+            <img src="passo5.webp" alt="Botão Convidar na tela Adicionar pessoa">
+            <span class="spot" style="left:79%; top:94%; width:18%; height:3.8%;"></span>
+          </span>
         </a>
+        <div class="cap">Toco em "Convidar"</div>
         <div class="callout warn">⚠️ O gestor recebe um <b>e-mail de convite</b> e precisa <b>aceitar</b> para o acesso ficar ativo. Peça para ele conferir a caixa de entrada (e o spam).</div>
         <div class="callout done">✅ <b>Pronto!</b> Você pode alterar a função ou remover o acesso quando quiser, na mesma tela <b>Pessoas e acesso</b>.</div>
       </div>
